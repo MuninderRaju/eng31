@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET English Methodology - Part 11</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f8e9; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #2e7d32, #43a047); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c8e6c9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #a5d6a7; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #2e7d32; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #f1f8e9; border-color: #2e7d32; }
+        #submit-btn { width: 100%; padding: 15px; background: #2e7d32; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #2e7d32; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #f1f8e9; border-radius: 5px; font-size: 0.95rem; color: #1b5e20; border: 1px dashed #4caf50; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #2e7d32; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET English Pedagogy: Part 11</h1>
+        <p>Methods & Approaches (బోధనా పద్ధతులు & దృక్పథాలు)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1b5e20; font-size: 1.2rem;">Time Left: 40:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your Methodological Score</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The oldest and most traditional method of teaching English is:", options: ["Direct Method", "Grammar Translation Method | భాషాంతరీకరణ పద్ధతి", "Bilingual Method", "CLT"], correct: 1, exp: "GT Method is the classical method used originally for Greek and Latin. | ఇది చాలా పాత పద్ధతి, దీనినే క్లాసికల్ మెథడ్ అని కూడా అంటారు." },
+        { q: "2. In Grammar Translation Method, the unit of teaching is:", options: ["Sentence", "Word | పదం", "Paragraph", "Phrase"], correct: 1, exp: "GT method focuses on translating word-by-word into the mother tongue. | ఈ పద్ధతిలో ప్రతి పదాన్ని మాతృభాషలోకి అనువదించి బోధిస్తారు." },
+        { q: "3. 'Natural Method' is another name for:", options: ["Direct Method | ప్రత్యక్ష పద్ధతి", "GT Method", "Bilingual Method", "Structural Approach"], correct: 0, exp: "Direct Method teaches English directly without using the mother tongue. | ఇంగ్లీష్‌ను నేరుగా (మాతృభాష వాడకుండా) నేర్పుతారు కాబట్టి దీనిని సహజ పద్ధతి అంటారు." },
+        { q: "4. In Direct Method, the unit of teaching is:", options: ["Word", "Sentence | వాక్యం", "Letter", "Text"], correct: 1, exp: "Direct method emphasizes speaking in complete sentences. | ఈ పద్ధతిలో బోధనా ప్రమాణం 'వాక్యం'." },
+        { q: "5. Mother tongue is completely prohibited in:", options: ["Bilingual Method", "Direct Method | ప్రత్యక్ష పద్ధతి", "GT Method", "CLT"], correct: 1, exp: "Students are encouraged to think and speak only in English. | ఇందులో మాతృభాష వాడకంపై పూర్తి నిషేధం ఉంటుంది." },
+        { q: "6. Bilingual Method was developed by:", options: ["Dr. West", "C.J. Dodson | సి.జె. డాడ్సన్", "Prof. Palmer", "F.G. French"], correct: 1, exp: "Bilingual method uses both English and mother tongue. | ఇంగ్లీష్ మరియు మాతృభాష రెండింటినీ వాడే ఈ పద్ధతిని డాడ్సన్ రూపొందించారు." },
+        { q: "7. Who is the father of the 'Structural Approach'?", options: ["Noam Chomsky", "C.C. Fries | సి.సి. ఫ్రైస్", "Bloomfield", "Dr. West"], correct: 1, exp: "This approach focuses on learning basic sentence structures. | ఇంగ్లీష్ లోని 275 స్ట్రక్చర్స్ నేర్చుకోవడంపై ఇది దృష్టి పెడుతుంది." },
+        { q: "8. CLT stands for:", options: ["Classroom Language Teaching", "Communicative Language Teaching | సంభాషణాత్మక భాషా బోధన", "Common Language Test", "None"], correct: 1, exp: "CLT focuses on meaning and communication rather than just grammar. | వ్యాకరణం కంటే భావ వ్యక్తీకరణకు (Communication) ప్రాధాన్యత ఇస్తుంది." },
+        { q: "9. Dr. West's New Method emphasizes:", options: ["Speaking", "Reading | పఠనం", "Writing", "Listening"], correct: 1, exp: "Dr. West believed silent reading is the most useful skill for Indians. | భారతీయులకు మౌన పఠనం చాలా అవసరమని ఆయన భావించారు." },
+        { q: "10. In GT method, grammar is taught:", options: ["Inductively", "Deductively | నిగమన పద్ధతిలో", "Naturally", "None"], correct: 1, exp: "Rules are given first, then examples follow. | ముందుగా సూత్రాలు చెప్పి, తర్వాత ఉదాహరణలు ఇస్తారు." },
+        { q: "11. Direct Method was a reaction against:", options: ["Bilingual Method", "Grammar Translation Method", "Silent Way", "CLT"], correct: 1, exp: "Direct Method was developed because GT method failed to produce speakers. | GT పద్ధతిలో మాట్లాడటం రాదు కాబట్టి దానికి వ్యతిరేకంగా ప్రత్యక్ష పద్ధతి వచ్చింది." },
+        { q: "12. In Bilingual Method, who uses the mother tongue?", options: ["Student", "Teacher only | ఉపాధ్యాయుడు మాత్రమే", "Both student and teacher", "Neither"], correct: 1, exp: "Only the teacher uses mother tongue to explain difficult words. | విద్యార్థులు మాతృభాష వాడకూడదు, కేవలం ఉపాధ్యాయుడే వాడుతారు." },
+        { q: "13. How many basic 'structures' are taught in the Structural Approach?", options: ["26", "275 | 275", "1000", "44"], correct: 1, exp: "275 structures and 3000 root words are taught. | ఇందులో 275 వాక్య నిర్మాణాలు నేర్పిస్తారు." },
+        { q: "14. Which method focuses on 'Fluency' over 'Accuracy'?", options: ["Direct Method", "CLT | సంభాషణాత్మక పద్ధతి", "GT Method", "Bilingual Method"], correct: 1, exp: "CLT encourages students to speak even if they make small errors. | తప్పులు ఉన్నా పర్వాలేదు, ధారాళంగా మాట్లాడటం ముఖ్యం అని CLT చెబుతుంది." },
+        { q: "15. Audio-Lingual Method is also known as:", options: ["Classical Method", "Army Method | ఆర్మీ మెథడ్", "Silent Way", "Natural Method"], correct: 1, exp: "It was used during WWII to train soldiers quickly. | రెండో ప్రపంచ యుద్ధ కాలంలో సైనికులకు భాష నేర్పడానికి వాడారు." },
+        { q: "16. Structural Approach is based on the principle of:", options: ["Translation", "Selection and Gradation | ఎంపిక మరియు క్రమబద్ధీకరణ", "Rote learning", "None"], correct: 1, exp: "Choosing the right structures and arranging them by difficulty. | ఏది ముందు నేర్పాలి, ఏది తర్వాత నేర్పాలి అని క్రమబద్ధం చేస్తారు." },
+        { q: "17. The main demerit of GT method is:", options: ["Focus on reading", "Neglect of speaking and listening | వినడం, మాట్లాడటం నిర్లక్ష్యం చేయబడతాయి", "Easy to teach", "None"], correct: 1, exp: "Students can read and write but cannot speak in GT method. | ఈ పద్ధతిలో చదవడం, వ్రాయడం వస్తుంది కానీ మాట్లాడటం రాదు." },
+        { q: "18. In Direct Method, vocabulary is taught using:", options: ["Translation", "Real objects and pictures | వస్తువులు మరియు చిత్రాల ద్వారా", "Dictionary", "Memorization"], correct: 1, exp: "Meaning is shown through actions or objects (Realía). | అనువదించకుండా వస్తువులను చూపడం ద్వారా అర్థం నేర్పుతారు." },
+        { q: "19. Which approach is 'Eclectic' (chooses best from all methods)?", options: ["Structural Approach", "Situational Approach", "CLT", "Communicative"], correct: 2, exp: "CLT uses various techniques to achieve communication goals. | ఇది అన్నిటిలోని మంచిని గ్రహించిన ఆధునిక పద్ధతి." },
+        { q: "20. 'Functional Grammar' is emphasized in:", options: ["GT Method", "CLT | సంభాషణాత్మక పద్ధతి", "Bilingual Method", "None"], correct: 1, exp: "Grammar is learned as it is used in daily communication. | వ్యాకరణాన్ని విడిగా కాకుండా వాడుకలో భాగంగా నేర్చుకుంటారు." },
+        { q: "21. 'Sandwich technique' is associated with which method?", options: ["Direct Method", "Bilingual Method | ద్విభాషా పద్ధతి", "CLT", "GT Method"], correct: 1, exp: "Giving mother tongue meaning between English sentences. | ఇంగ్లీష్ వాక్యాల మధ్యలో మాతృభాషను చేర్చడం." },
+        { q: "22. The objective of 'Situational Approach' is to create:", options: ["Translation", "Real life context | నిజ జీవిత సందర్భం", "Memorization", "Complex sentences"], correct: 1, exp: "Language is taught by creating specific situations. | సందర్భాన్ని సృష్టించి భాషను నేర్పిస్తారు." },
+        { q: "23. In which method is 'Rote learning' most common?", options: ["Direct Method", "GT Method | భాషాంతరీకరణ పద్ధతి", "Bilingual", "CLT"], correct: 1, exp: "Memorizing grammar rules and word meanings. | సూత్రాలను బట్టీ పట్టడం ఇందులో కనిపిస్తుంది." },
+        { q: "24. CLT evolved as a reaction to:", options: ["Structural Approach | నిర్మాణ దృక్పథం", "Direct Method", "Bilingual Method", "None"], correct: 0, exp: "CLT felt that just knowing structures is not enough to communicate. | కేవలం వాక్య నిర్మాణాలు తెలిస్తే సరిపోదు, భావం పంచుకోవడం తెలియాలని CLT వచ్చింది." },
+        { q: "25. Which method is 'Teacher-centered'?", options: ["CLT", "GT Method | భాషాంతరీకరణ పద్ధతి", "Direct Method", "None"], correct: 1, exp: "Teacher does most of the talking and translating. | ఇందులో ఉపాధ్యాయుడే ప్రధాన పాత్ర పోషిస్తారు." },
+        { q: "26. Errors are seen as a natural part of learning in:", options: ["Direct Method", "CLT | సంభాషణాత్మక పద్ధతి", "GT Method", "Structural Approach"], correct: 1, exp: "CLT tolerates errors as long as the message is conveyed. | భావం అర్థమైతే చాలు, తప్పులను పెద్దగా పట్టించుకోదు." },
+        { q: "27. 'Pattern Practice' and 'Drills' are keys to:", options: ["GT Method", "Structural Approach | నిర్మాణ దృక్పథం", "CLT", "None"], correct: 1, exp: "Repeating sentences until they become a habit. | ఒకే రకమైన వాక్యాలను మాటిమాటికీ సాధన చేయిస్తారు." },
+        { q: "28. 'Interaction' is the core of:", options: ["GT Method", "Direct Method", "CLT | సంభాషణాత్మక పద్ధతి", "None"], correct: 2, exp: "Communication through social interaction. | విద్యార్థుల మధ్య పరస్పర సంభాషణే ప్రధానం." },
+        { q: "29. Who advocated 'Silent Reading' as the most economic skill?", options: ["Dodson", "Dr. Michael West | డా. మైఖేల్ వెస్ట్", "Palmer", "Fries"], correct: 1, exp: "He focused on 'Reading' rather than 'Speaking'. | మౌన పఠనం వల్ల తక్కువ సమయంలో ఎక్కువ నేర్చుకోవచ్చని ఆయన అన్నారు." },
+        { q: "30. Which method uses 'Mime' and 'Gestures' extensively?", options: ["GT Method", "Direct Method | ప్రత్యక్ష పద్ధతి", "Bilingual", "Structural"], correct: 1, exp: "Using body language to explain meanings without translation. | అనువదించకుండా సైగల ద్వారా అర్థాన్ని వివరిస్తారు." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Logic / వివరణ:</strong> ${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
